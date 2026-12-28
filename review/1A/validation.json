@@ -1,0 +1,28 @@
+{
+  "ENT-01": {
+    "bytes": 1292376,
+    "meshes": 6,
+    "materials": 3,
+    "triangles": 23700,
+    "primitives": 6,
+    "clips": []
+  },
+  "ENT-02": {
+    "bytes": 471248,
+    "meshes": 2,
+    "materials": 2,
+    "triangles": 4700,
+    "primitives": 2,
+    "clips": []
+  },
+  "passage_angles": [
+    85,
+    90
+  ],
+  "sweep_degrees": [
+    0,
+    90,
+    1
+  ],
+  "minimum_centerline_distance_m": 0.2474348247051239
+}

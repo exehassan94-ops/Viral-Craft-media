@@ -1,0 +1,88 @@
+# Asset production register
+
+Phase 0 approved. Owner approved Phase 1A on 2026-12-28. Phase 1B approved. Phase 1C approved. Owner authorized likeness use. Phase 1D submitted for visual approval. Each batch ends with evidence and a separate owner decision. Split 1D visual approval from 1E rigging.
+
+## Phase 1D — CHAR-01
+
+Owner explicitly authorized use of their likeness for this project on 2026-12-28. Visual acceptance and publication remain separate. Two owner JPEGs in the private WhatsApp archive, SHA-256 A549BC873602F0F9D0F8CA6F1B6BBD310ACF98C7418A1BAFEC470AEEE9AAF6CE. The front portrait informed face cross sections and the baked texture. The multi-view sheet informed the chin, side silhouette, swept hair, black collared shirt and headphones. No source photographs in the public directory.
+
+- Codex created the [editable Blender assembly](assets-source/blender/CHAR-01.blend) and [authoring script](scripts/blender/editor.py). The source (2,848,688 bytes) retains separate lofted parts and loops at elbows, fingers and knees. Resting A pose, floor origin, Blender Z up, facing −Y. Body dimensions, trouser cut, shoes and unseen rear details are estimates. The modeled headphones belong to this character. Resolve duplication with the separate stand pair during an approved scene assembly.
+- [Unrigged GLB](public/models/CHAR-01.glb) in metres, Y up, facing +Z. 5,842,428 bytes, 144,880 triangles, 11 meshes and 11 materials. No skinning, clips or morph targets. A single 1536 × 1024 sRGB portrait bake is embedded. Other surfaces use constant material parameters. The likeness is identifiable and should remain private. Eye, brow and lip detail is baked onto the shaped face. No independent gaze, blink or speech controls.
+- [Validation](review/1D/validation.json) and [renders](review/1D/). Approval is for the static likeness and wardrobe. Separate shells and detailed hair require deformation and performance checks in later approved batches. Actual body fit and close-up fidelity need owner review. No rig readiness or frame rate claim.
+
+## Phase 1C — workstation
+
+Original unbranded geometry by Codex for this project. The Phase 1B image informed the angled supports, red edge and high back. Manufacturer references provided proportional guidance only. No external meshes, product photos, software interface or third-party textures in the assets. Owner approved ROOM-02 through ROOM-05 on 2026-12-28. The integrated keyboard and one external display keep the laptop central.
+
+- [IKEA office guide](https://www.ikea.com/ca/en/files/pdf/ff/69/ff69b9cf/professional-office-buying-guide-fy24-l2-en.pdf) and [MATCHSPEL](https://www.ikea.com/us/en/p/matchspel-gaming-chair-bomstad-black-40507605/) for corner desk scale and seat depth.
+- [Apple 16-inch specifications](https://support.apple.com/en-gb/121554) for notebook footprint, [Logitech mouse](https://www.logitech.com/content/dam/logitech/en/business/pdf/mx-master-3s-business-wireless-mouse.pdf) for hand-scale dimensions and [Audio-Technica M-Series](https://docs.audio-technica.com/eu/M-Series_leaflet_ENG_L00053_V1.0.pdf) for circumaural construction.
+
+Shared [editable assembly](assets-source/blender/Studio.blend) and [generator](scripts/blender/studio.py). Metres with root placements included. Load all exports at identity. UVs use planar projections and a dedicated upright screen island. Constant metallic and roughness materials, no bitmap dependencies, skeletons or baked clips. No studio lights or calibration chart exported.
+
+| Export | Bytes | Meshes | Materials | Triangles | Geometry and pivots |
+|---|---:|---:|---:|---:|---|
+| [ROOM-02](public/models/ROOM-02.glb) | 177,784 | 4 | 4 | 2,912 | 1.865 × 1.45 m graphite L desk, 740 mm surface, steel supports, tray and oxide band. Fixed at room origin. |
+| [ROOM-03](public/models/ROOM-03.glb) | 546,988 | 7 | 7 | 10,744 | 484.5 mm seat, 480 mm cushion depth, leather, suede, piping, armrests and five double castors. Root on floor under lift. |
+| [ROOM-04](public/models/ROOM-04.glb) | 551,652 | 9 | 6 | 10,853 | 356 × 248 mm aluminium deck, key legends, trackpad, vents and ports. ROOM-04_Hinge rotates about local X, 104° opening at rest. ROOM-04_Panel_Glass is a separate 344 × 202 mm surface with full UV coverage. Use 172:101 content or fit with letterboxing. |
+| [ROOM-05](public/models/ROOM-05.glb) | 922,416 | 13 | 8 | 17,808 | Fixed monitor and nearfield pair, routed leads, mouse and mat. Headphone assembly pivots at stand base. Rubber, steel, copper, glass and oxide finishes. |
+
+[Checks and hashes](review/1C/validation.json) and [renders](review/1C/). All four models total 2,198,840 bytes and 42,317 triangles. Reassess seated reach after rigging. Display content and final lighting remain deferred.
+
+## Phase 1B — ROOM-01
+
+Owner-provided corner view `Silla Gamer X-71, Wengue, con Cómodo Espaldar y Rodachines - Madecentro.jpg` in Downloads. SHA-256 `CF754ED37F1C4B8550738F3ADBB5480B55BBBB06A9C90FCACA76C5E2DC5B06DE`. Local visual reference only. No third-party pixels or geometry included. Codex created original geometry and procedural maps for this project. Owner approved ROOM-01 on 2026-12-28. The same view informed the desk and chair silhouettes.
+
+- [Editable assembly](assets-source/blender/ROOM-01.blend) (756,586 bytes) from [room.py](scripts/blender/room.py). [Runtime shell](public/models/ROOM-01.glb) (491,144 bytes), 7 meshes, 7 primitives, 7 materials and 7,240 triangles. Static, no rig, clips, camera or lighting. Keep at identity with both approved entrance files. ENT-02 supplies the doorway wall and walnut landing.
+- Proposed clear plan 4.8 × 4.5 m, nominal ceiling 2.8 m. Blender interior X −1.6 to 3.2 m and Y 0.15 to 4.65 m. Acoustic faces at 2.784 m and grid at 2.771 m. Graphite threshold strip at Y 0.448–0.470 m. No additional openings inferred. The right-hand recess is architectural only.
+- [Basalt](assets-source/textures/ROOM-01/Basalt.png) and [cement](assets-source/textures/ROOM-01/Cement.png) are 512 × 512 sRGB base colors, embedded as JPEGs. Roughness 0.255 and 0.72 respectively. Remaining materials use constant PBR values. Non-emissive oxide trim replaces the illuminated strips to comply with the design rules. No normal maps.
+- [Inspection results](review/1B/validation.json) and [review renders](review/1B/). Floor return, recess location, room size and future work surface location are design assumptions from a single angle.
+
+## Phase 1A exceptions to the defaults below
+
+Owner-supplied visual reference `C:/Users/oform/Downloads/Cinematic Walnut Doorway Glow.png`, SHA-256 `0833044C301236482A6940B9037DC8FB8E8A5076BC937E60C88885C6F7EA4E34`. Local reference use only. No reference pixels distributed. Original procedural modeling and texture generation by Codex for this project. No third-party models or textures. Owner accepted the entrance batch. Publication remains unauthorized.
+
+One [editable Blender source](assets-source/blender/Entrance.blend) holds both assemblies at the same origin with packed source maps. Rebuild with [entrance.py](scripts/blender/entrance.py) and [hardware.py](scripts/blender/hardware.py). Use the two exports together at identity. Measurements and reverse styling are inferred from one front image.
+
+| ID | Export / source | Verified metrics | Review focus |
+|---|---|---|---|
+| ENT-01 | [Door assembly](public/models/ENT-01.glb) | 1,292,376 bytes, 6 meshes, 23,700 triangles, 3 materials | 832 × 2146 × 48 mm leaf, six panels each side, turned corner details, 3 hinges, curved levers. Rotate ENT-01_Hinge about local +Y in glTF, 0–90° toward viewer. Pivot (0.418, 0, 0.031) m. No animation clips or skeleton. |
+| ENT-02 | [Threshold](public/models/ENT-02.glb) | 471,248 bytes, 2 meshes, 4,700 triangles, 2 materials | Static charcoal surround, skirting, plank approach and sill. Floor ends 448 mm beyond the origin at the future room joint. 3 mm sill, 6 mm under-leaf clearance above sill. |
+| MAT-01 | [Walnut](assets-source/textures/MAT-01/walnut.png), [roughness](assets-source/textures/MAT-01/roughness.png), [generator](scripts/blender/wood.py) | 768 × 1536 each. Source PNGs 1,252,955 and 630,568 bytes. Runtime images embedded in both GLBs. | Tiled longitudinal sRGB grain, linear roughness averaging 0.39. UVs follow rails, stiles and boards. Brass metallic 0.92, roughness 0.245, darker patina and matte charcoal. No normal map. |
+
+[Export validation](review/1A/validation.json) and [review script](scripts/blender/review.py). Front and ajar renders show the reimported meshes at 54° and 21°. The white light card, camera and review lights are isolated from the exports. Final lighting and any animation remain separate gates.
+
+## Defaults for outstanding work
+
+- References absent, creator unassigned, rights unverified, approval pending, evidence absent. Only the opening wording and concept are approved. No production files exist. Record actual creator, license or consent, reference paths, approval decision and date per ID when received.
+- Proposed paths use each ID as the filename. References go under `assets-source/references/<ID>/`. Model rows use `assets-source/blender/<ID>.blend` → `public/models/<ID>.glb`. Other rows give source → runtime relative to `assets-source/` and `public/` respectively. Keep scripts editable and private. Never publish source files.
+- All byte sizes, texture dimensions, mesh/triangle/material counts and clip names/durations are unmeasured. Log them with export version, validation results and review captures per ID. No rig, motion, pivot or maps required unless specified. All models depend on a working authoring tool and MAT-01 as developed in stages.
+- **Waiting** means AWAITING REFERENCES. **Blocked** means a prerequisite or decision is outstanding. All production also requires explicit authorization.
+
+## Batches and dependencies
+
+| ID | Batch / chapter | Asset, reference or dependency | Preparation and acceptance | State |
+|---|---|---|---|---|
+| ENT-01 | 1A / Door | Door and frame | See measured assembly above | APPROVED |
+| ENT-02 | 1A / Door | Threshold and approach | Room connection to verify in 1B | APPROVED |
+| MAT-01 | 1A → 1F / all 3D | Surface library | Entrance samples only | APPROVED |
+| ROOM-01 | 1B / Room | Room shell connected to ENT-01 and ENT-02 | Landing, hinge, dimensions and camera checks recorded above | APPROVED |
+| ROOM-02 | 1C / Room | Desk, furniture reference and ROOM-01 | Match worktop height, laptop footprint and knee clearance | APPROVED |
+| ROOM-03 | 1C / Room | Chair, seating reference and ROOM-02 | Verify seat height and backrest against intended body dimensions, recheck in 1E | APPROVED |
+| ROOM-04 | 1C / Room, Timeline | Laptop views, dimensions and ROOM-02 | Lid hinge, isolated screen, upright full-range UVs, correct aspect and keyboard reach | APPROVED |
+| ROOM-05 | 1C / Room | Proposed equipment and cables, desk layout | Keep silhouette detail, limit hidden geometry and avoid camera obstructions | APPROVED |
+| CHAR-01 | 1D / Room, Editor | Authorized portrait and multi-view sheet. Body and lower garments inferred | Face, hair, garments and deformation-ready topology. Review close-ups before rigging. Specialist help may require approval. | AWAITING APPROVAL |
+| CHAR-02 | 1E / Room, Editor | Approved CHAR-01 and furniture | Skin skeleton, seat root, inspect joints, hands, reach and clothing intersections | Blocked |
+| CHAR-03 | 1E / Room, Editor | Verified CHAR-02 and keyboard | Loop Idle, Typing and optional HeadTurn. Check continuity and hand contact after export. | Blocked |
+| ENT-03 | 1F / Door | Light study from approved ENT-01/02 and MAT-01 | Check shadow, narrow spill, exposure and cost at several door angles. blender/ENT-03.blend → models/ENT-03.glb plus documented light settings | Blocked |
+| MEDIA-01 | 1G / Timeline, Work | Authorized originals, names, rights and credits | Inspect codecs, duration, posters, captions and playback. media/MEDIA-01/ → videos/MEDIA-01/ and images/MEDIA-01/ | Waiting |
+| MEDIA-02 | 1G / Work | Matched originals and final edits, verified descriptions | Align frames, labels and permissions. Omit unavailable comparisons. media/MEDIA-02/ → videos/MEDIA-02/ | Waiting |
+| BRAND-01 | Before 3, 8 / all | Identity, licensed fonts, copy and verified contacts | Confirm type before entrance and final links before finale. brand/BRAND-01/ → fonts/ and images/ plus semantic copy | Waiting |
+| UI-01 | 6 / Timeline | Approved workflow brief, ROOM-04 and permitted preview | Original multitrack layout, playhead, preview and accessible controls. ui/UI-01/ → runtime screen texture generated from application code | Blocked |
+| AUDIO-01 | Optional / all | Owner opt-in and original or licensed ambience/effects | Verify rights, levels and user playback controls. audio/AUDIO-01/ → audio/AUDIO-01/ | Blocked |
+
+## Production and review proposal
+
+1. **1A only after approval.** Review door references locally, confirm scale, hinge side from the approach, swing and finishes. Model leaf, hardware, frame and threshold together. Present editable sources, GLBs, palette samples, front/back/detail views, hinge sweep and clearance measurements in isolation. Stop before room work.
+2. Use metres, right-handed Blender Z-up, origin at threshold floor centre, travel along +Y. Export glTF 2.0 Y-up, travel along −Z, unit scale. Keep functional local pivots. Name parts and materials `ID_Part`, joints by side and clips by action. Use sRGB base color and linear data for normals, roughness, metallic and occlusion.
+3. For each batch inspect dimensions, UVs, normals, finite transforms, texture links, z-fighting and intersections. Reopen exports in an isolated viewer, inspect multiple angles and play clips through loop boundaries. Record failures, metrics and images before approval. Use equivalent playback and provenance checks for media.
+4. In 1F consolidate approved materials, light studies, posters, isolated preview and optimized exports. Recheck visual fidelity and performance after compression. In 1G track missing media explicitly. No integrated scene until all its dependencies pass review.

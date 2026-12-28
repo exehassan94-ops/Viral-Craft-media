@@ -1,0 +1,44 @@
+# Private references and recognizable character assets
+/assets-source/references/
+/assets-source/blender/CHAR-*/
+/assets-source/blender/CHAR-*.blend
+/assets-source/textures/CHAR-*/
+/public/models/CHAR-*.glb
+/public/models/CHAR-*.gltf
+/public/models/CHAR-*.bin
+/public/textures/CHAR-*/
+/review/1D/
+/review/1E/
+*.zip
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Blender backups and Python caches
+*.blend[0-9]*
+*.blend@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Dependencies, builds and test output
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Local editor and OS files
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

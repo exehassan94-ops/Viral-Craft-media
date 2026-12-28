@@ -1,0 +1,56 @@
+{
+  "bytes": 491144,
+  "triangles": 7240,
+  "meshes": 7,
+  "materials": 7,
+  "primitives": 7,
+  "maps": [
+    "Basalt",
+    "Cement"
+  ],
+  "sha256": "db76a4667b8b89722a0c42a7b88359fa8089ff72a3a32fdd6045a6580a4474ed",
+  "approved_entrance_hashes": {
+    "ENT-01": "C850BCFA92B97989D7A01B6EC2D137F92B5553814D2B01A9755983D8F33192E2",
+    "ENT-02": "6C64F4151B85A095F7A3B15014551F5DD4160109AEA44D2AF6F4A060CD5BB1E0"
+  },
+  "door_shell_sweep_degrees": [
+    0,
+    90,
+    1
+  ],
+  "central_grout_depth_m": 0.001999974250793457,
+  "max_landing_step_m": 0.00010001659393310547,
+  "waypoints_m": [
+    [
+      0,
+      -1.2,
+      1.1
+    ],
+    [
+      0,
+      0.44,
+      1.1
+    ],
+    [
+      0.24,
+      1.25,
+      1.32
+    ],
+    [
+      0.87,
+      2.24,
+      1.45
+    ],
+    [
+      1.28,
+      3.05,
+      1.35
+    ]
+  ],
+  "sightline_target_m": [
+    2.4100000858306885,
+    4.139999866485596,
+    1.0800000429153442
+  ],
+  "min_path_clearance_m": 0.24741768836975098
+}
