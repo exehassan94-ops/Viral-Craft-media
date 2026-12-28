@@ -1,6 +1,13 @@
 # Asset production register
 
-Phase 0 approved. Owner approved Phase 1A on 2026-12-28. Phase 1B approved. Phase 1C approved. Owner authorized likeness use. Phase 1D submitted for visual approval. Each batch ends with evidence and a separate owner decision. Split 1D visual approval from 1E rigging.
+Phases 0 through 1D approved. Owner authorized likeness use. The owner requested a new visual style and model after Phase 1E review. Preserve the prior character as a reference only.
+
+## Phase 1E — CHAR-02 and CHAR-03
+
+Codex adapted the approved CHAR-01 likeness for the Room and Editor views using the approved workstation dimensions. Keep the recognizable portrait and all derived assets private. No additional reference media.
+
+- CHAR-02 uses a seated bind, 38 bones and normalized skin weights. [Generator](scripts/blender/rig.py), [Blender source](assets-source/blender/CHAR-02.blend) (4,747,030 bytes) and [shared GLB](public/models/CHAR-02.glb) (8,811,388 bytes). Metres, Blender Z up to glTF Y up. Load at identity with ROOM-03 and ROOM-04. The seat placement is baked into the rig. 144,880 triangles, 11 meshes, 12 primitives, 11 materials. Retains the 1536 × 1024 sRGB face bake and constant material surfaces.
+- CHAR-03 shares the same files and skeleton. Idle, Typing and HeadTurn each run four seconds at 24 fps. Frame 96 repeats frame 0 and is excluded from video playback. [Timing](review/1E/timing.json) records frame, side and finger for 15 taps. [Reimport checks](scripts/blender/rig_review.py), [results](review/1E/validation.json) and [previews](review/1E/). Recheck reach, hand seams and head motion on any replacement model. No independent facial controls.
 
 ## Phase 1D — CHAR-01
 
@@ -70,9 +77,9 @@ One [editable Blender source](assets-source/blender/Entrance.blend) holds both a
 | ROOM-03 | 1C / Room | Chair, seating reference and ROOM-02 | Verify seat height and backrest against intended body dimensions, recheck in 1E | APPROVED |
 | ROOM-04 | 1C / Room, Timeline | Laptop views, dimensions and ROOM-02 | Lid hinge, isolated screen, upright full-range UVs, correct aspect and keyboard reach | APPROVED |
 | ROOM-05 | 1C / Room | Proposed equipment and cables, desk layout | Keep silhouette detail, limit hidden geometry and avoid camera obstructions | APPROVED |
-| CHAR-01 | 1D / Room, Editor | Authorized portrait and multi-view sheet. Body and lower garments inferred | Face, hair, garments and deformation-ready topology. Review close-ups before rigging. Specialist help may require approval. | AWAITING APPROVAL |
-| CHAR-02 | 1E / Room, Editor | Approved CHAR-01 and furniture | Skin skeleton, seat root, inspect joints, hands, reach and clothing intersections | Blocked |
-| CHAR-03 | 1E / Room, Editor | Verified CHAR-02 and keyboard | Loop Idle, Typing and optional HeadTurn. Check continuity and hand contact after export. | Blocked |
+| CHAR-01 | 1D / Room, Editor | Authorized portrait and multi-view sheet. Body and lower garments inferred | Static likeness, hair and wardrobe | APPROVED |
+| CHAR-02 | 1E / Room, Editor | Approved CHAR-01 and furniture | Skin skeleton, seat root, inspect joints, hands, reach and clothing intersections | PAUSED FOR REDESIGN |
+| CHAR-03 | 1E / Room, Editor | Verified CHAR-02 and keyboard | Loop Idle, Typing and HeadTurn. Check continuity and hand contact after export. | PAUSED FOR REDESIGN |
 | ENT-03 | 1F / Door | Light study from approved ENT-01/02 and MAT-01 | Check shadow, narrow spill, exposure and cost at several door angles. blender/ENT-03.blend → models/ENT-03.glb plus documented light settings | Blocked |
 | MEDIA-01 | 1G / Timeline, Work | Authorized originals, names, rights and credits | Inspect codecs, duration, posters, captions and playback. media/MEDIA-01/ → videos/MEDIA-01/ and images/MEDIA-01/ | Waiting |
 | MEDIA-02 | 1G / Work | Matched originals and final edits, verified descriptions | Align frames, labels and permissions. Omit unavailable comparisons. media/MEDIA-02/ → videos/MEDIA-02/ | Waiting |

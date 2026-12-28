@@ -4,7 +4,20 @@ An original scroll-driven portfolio for prospective clients to discover the edit
 
 ## Current setup
 
-Phases 1A through 1C approved. Phase 1D is the unrigged character review. There is no application, package manifest, lockfile, build, test suite or Git repository. No setup command is required to review these documents. See [status and tool checks](PROJECT_STATUS.md), [asset plan](ASSET_MANIFEST.md) and the [execution contract](ROADMAP.md). The owner confirmed that [FRONTEND_DESIGN.md](FRONTEND_DESIGN.md) replaces the FRONTEND_RULES.md reference in AGENTS.md.
+Phases 0 through 1D approved. Phase 1E is paused for a character redesign. The current rig is a checkpoint only. There is no application or package build yet. See [status and tool checks](PROJECT_STATUS.md), [asset plan](ASSET_MANIFEST.md) and the [execution contract](ROADMAP.md). The owner confirmed that [FRONTEND_DESIGN.md](FRONTEND_DESIGN.md) replaces the FRONTEND_RULES.md reference in AGENTS.md.
+
+## Phase 1E review
+
+Review [breathing](review/1E/Idle.mp4), [typing](review/1E/Typing.mp4) and [head movement](review/1E/HeadTurn.mp4). The [rig](assets-source/blender/CHAR-02.blend), [animated export](public/models/CHAR-02.glb) and [review files](review/1E/) contain the authorized likeness. Keep them private.
+
+From the project root, the first command after the path assignment rebuilds the rig, GLB and timing file from the approved CHAR-01 source. Skip it to inspect existing outputs. Back up hand edits before rebuilding. The review requires ROOM-01 through ROOM-05, their validation records and FFmpeg on PATH for videos.
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/blender/rig.py
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/blender/rig_review.py -- validate motion
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/blender/rig_review.py -- seat face keys shoulder
+```
 
 ## Phase 1D review
 

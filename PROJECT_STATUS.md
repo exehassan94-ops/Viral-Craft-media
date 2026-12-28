@@ -1,6 +1,16 @@
 # Project status
 
-**Phase 1D — AWAITING APPROVAL.** Phases 0 through 1C approved. FRONTEND_DESIGN.md replaces FRONTEND_RULES.md per owner. Only CHAR-01 authorized. Phase 1E onward requires separate approval.
+**Phase 1E — PAUSED FOR REDESIGN.** Owner approved phases 0 through 1D, including CHAR-01, and authorized only Phase 1E. FRONTEND_DESIGN.md replaces FRONTEND_RULES.md per owner.
+
+## Phase 1E rig and motion review
+
+Created [CHAR-02](assets-source/blender/CHAR-02.blend) and embedded CHAR-03 in the [animated GLB](public/models/CHAR-02.glb). Added scripts/blender/rig.py and rig_review.py, review/1E timing, validation, four stills, three clips and a [12-second reel](review/1E/Preview.mp4). FFmpeg decoded all 288 frames at 24 fps. All nine GLB hashes match their validation records. Updated README.md, ASSET_MANIFEST.md and PROJECT_STATUS.md. Source likeness and approved workstation files remain unchanged. The rigged copy adjusts sleeves, crown coverage, finger roots and trouser fit for sitting.
+
+Ran the [rebuild and review commands](README.md). Blender reimported the GLB at the approved workstation and checked weights, UVs, seated clearance and 291 pose samples. Each loop returns to identical bone matrices. All 15 strikes came within 0.14 mm of key surfaces. No tested hand intersections with desk or laptop across the typing loop. Sampled shirt clearance and floor contact at one-second intervals and checked seated trousers against the chair. Separate triangle check found no degenerate faces or reversed average normals. [Results](review/1E/validation.json).
+
+Review [Idle](review/1E/Idle.mp4), [Typing](review/1E/Typing.mp4) and [HeadTurn](review/1E/HeadTurn.mp4) in Workbench shading. See Cycles views of [seating](review/1E/seat.png), [face](review/1E/face.png), [hands](review/1E/keys.png) and [rear reach](review/1E/shoulder.png). Inspection lighting only, blank screens and duplicate headset hidden. No glow or added interface. The face is static, the keys do not depress and segmented joints can show seams up close. No exhaustive cloth self-collision or browser performance testing.
+
+The owner rejected the current visual style and character model after reviewing Phase 1E. Preserve this checkpoint for comparison. Revisit the character direction with the owner before further modeling or rigging. Keep the likeness local. Phase 1F remains unauthorized.
 
 ## Phase 1D visual review
 
@@ -10,7 +20,7 @@ Created scripts/blender/editor.py and editor_review.py, assets-source/blender/CH
 
 Ran the [Blender commands](README.md) using the local owner archive and the validate front angle profile body back arguments. Fixed strand tip arithmetic, shading normals on tight curls, shirt overlap and portrait projection boundaries. Reimported the GLB in Blender 5.3.1. [Results](review/1D/validation.json) cover triangle area, normal alignment, finite UVs, positions and transforms, floor contact, scale, single embedded portrait map and absence of rigs and clips. Isolated studio lighting, no glow or interface effects. No browser measurements, deformation checks or final scene assembly.
 
-Review [front](review/1D/front.png), [three-quarter](review/1D/angle.png), [side](review/1D/profile.png), [body](review/1D/body.png) and [rear](review/1D/back.png). Proposed height about 1.73 m including hair. Lower body, footwear, hidden features and proportions inferred. Layered stylized curls, static eyes and lips. Check profile and clothing before accepting. Joints, garment intersections during movement and hand contact with the keyboard remain untested. Phase 1E rigging and motion require a separate explicit decision.
+Owner approved the standing character. [Front](review/1D/front.png), [three-quarter](review/1D/angle.png), [side](review/1D/profile.png), [body](review/1D/body.png) and [rear](review/1D/back.png). Height about 1.73 m including hair. Lower body, footwear, hidden features and proportions inferred. Layered stylized curls, static eyes and lips.
 
 ## Phase 1C review
 
