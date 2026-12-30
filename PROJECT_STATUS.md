@@ -1,6 +1,68 @@
 # Project status
 
-**Phase 1E — PAUSED FOR REDESIGN.** Owner approved phases 0 through 1D, including CHAR-01, and authorized only Phase 1E. FRONTEND_DESIGN.md replaces FRONTEND_RULES.md per owner.
+**Phase 1D refinement — AWAITING APPROVAL.** [Night studio](review/1D/night/Studio.html) · [Motion pass](review/1D/night/Path.mp4) · [Room](review/1D/night/room.jpg) · [Lighting comparison](review/1D/night/detail.jpg) · [Trim](review/1D/night/trim.jpg)
+
+- The [studio reveal](review/1D/night/wide74.jpg) and [camera turn](review/1D/night/wide182.jpg) now fill the viewport width without the two narration captions. Wide views crop vertically. Repacked with pack.py and reran test.cjs.
+- Seven stops, two in-room travel shortcuts and five detail hotspots. Three original studies, a draggable lighting comparison and a 0–19 frame rolling edit. Equipment stays in view during the turn. Small markers reveal names on hover or keyboard focus. Portrait phones have text controls.
+- Rendered tour.py and trim.py in review/1D/night with Python, then pack.py encode and pack.py. Corrected the trim calculation to divide the whole frame count by 24 before generating the 20 views. The camera pose file matches the previous SHA-256. FFmpeg decoded all 517 H.264 frames and ffprobe reported 1280 × 720 at 21.54 seconds.
+- [Chrome checks](review/1D/night/browser-check.json) via node review/1D/night/test.cjs passed, including pointer comparison, trim steps, reverse travel, touch emulation and reduced motion at seven review widths from 320 to 1920 px. Physical devices and production performance remain untested.
+- Updated the roadmap, README, asset register and POV brief. Private silent review only. Final lighting remains in 1F. Request three authorized projects, titles, roles and available before/after pairs at 1G. No publication or 1E work.
+
+## Previous Phase 1D walkthrough
+
+ [Offline studio](review/1D/spatial/Studio.html) · [Silent camera pass](review/1D/spatial/Path.mp4) · [Studio](review/1D/spatial/room.jpg) · [Work](review/1D/spatial/gallery.jpg) · [Trim](review/1D/spatial/edit.jpg)
+
+- The fixed camera route connects the door, work, kit, process, desk and laptop. Scrub in either direction or play with chapter pauses. The three editing studies use original demonstration material. The laptop holds at a 19-frame roll.
+- Local review files live under review/1D/spatial in the complete Desktop project. Updated ROADMAP.md, ASSET_MANIFEST.md, EDITOR_VIDEO.md, README.md and this log. From the project root ran python review/1D/spatial/tour.py with draft, full sequence and trim passes, then python review/1D/spatial/pack.py encode and python review/1D/spatial/pack.py. FFmpeg decoded Path.mp4 with -v error -xerror -f null and ffprobe confirmed 517 H.264 frames at 1280 × 720 over 21.54 seconds.
+- Blender 5.3.1 ran -b --factory-startup --python-exit-code 1 -P review/1D/spatial/clearance.py. [Camera clearance](review/1D/spatial/clearance.json) sampled 517 camera centers including door travel. Minimum 256 mm at frame 516. This checks points only, excluding the full viewing frustum.
+- Ran node review/1D/spatial/test.cjs in isolated Chrome. [Browser results](review/1D/spatial/browser-check.json) cover eight chapter buttons, 13 detail controls, reverse scroll, play/pause, keyboard, emulated touch and reduced motion. Fixed overlapping controls at 320 px with a mobile list and checked 320, 390, 768, 844 and 1280 px. No physical device or production performance checks.
+- Awaiting owner approval of the route and interactions. No Phase 1E work or publication.
+
+## Approved Phase 1C revision
+
+Owner approved ROOM-06 and authorized the Phase 1D revision only. The complete project is under the local Desktop folder. The configured OneDrive copy was incomplete.
+
+- Added [Blender source](assets-source/blender/Studio-1C-R.blend), [review export](review/1C/revision/ROOM-06.glb), scripts/blender/studio_revision.py and studio_revision_review.py. Updated ROADMAP.md, README.md, ASSET_MANIFEST.md and this status.
+- The new groups fit the approved furniture without moving the laptop or chair. The room recess holds production gear. The rails carry original editing studies. The lamp, controller, pencil, notebook and cup fit on the desk. Sihr Salt informed the use of the environment to present the work.
+- Ran the Blender 5.3.1 commands in [README](README.md) for draft views, corrections and full review. Fixed a paper clip touching the rail and a pivot extending 1 mm below the worktop. Independently reopened the source and verified 497 objects including the root and 13 named accessory groups. [Validation](review/1C/revision/validation.json) includes the original asset hashes, new geometry counts, UVs, anchors, screen and clearance results. The reimport passed the 116 lid positions, 51 screen viewpoints, accessory fit checks and all six room sightlines.
+- [Studio](review/1C/revision/studio.png), [console](review/1C/revision/console.png), [process board](review/1C/revision/board.png), [kit](review/1C/revision/kit.png), [camera](review/1C/revision/camera.png), [desk return](review/1C/revision/return.png) and [UV grid](review/1C/revision/screen.png). Review-only lighting and static screen tests. No interaction, final lighting, runtime integration or browser performance testing. The 86 accessory primitives need profiling before release.
+
+## Approved Phase 1B revision
+
+- Updated ROADMAP.md, README.md, ASSET_MANIFEST.md, EDITOR_VIDEO.md and PROJECT_STATUS.md. [Sihr Salt](https://www.sihrsalt.com/) informed the use of the room for navigation. The numbered wall, editing timeline relief, process board and ceiling baffles are original architectural proposals.
+- Created scripts/blender/room_revision.py and room_revision_review.py, [editable source](assets-source/blender/ROOM-01R.blend), [candidate GLB](review/1B/revision/ROOM-01R.glb) and [evidence](review/1B/revision/validation.json). Runtime files are untouched. Use the [README commands](README.md) to reproduce the build and review.
+- Ran Blender 5.3.1 in background mode with the builder, then the review with draft and full views, then a separate validate pass. Source reopened with 669 mesh objects and three packed images. Blender could not write an OS thumbnail during authoring. The source and GLB saved and reloaded successfully. The GLB has 28,596 triangles, 12 materials and no missing external maps. Blender and an independent Python/NumPy check found no collapsed UV triangles. Checked the original shell, entrance and furniture hashes.
+- The door clears the shell at 91 positions. The threshold step was at most 0.11 mm. At 85° and 90° the proposed centre path retained 247 mm minimum clearance with the original furniture loaded. Six sightlines passed and no above-floor shell intersections with furniture were found. These are geometric samples. Final camera framing, interactivity and browser performance require separate work.
+- [Arrival](review/1B/revision/arrival.png), [gallery](review/1B/revision/gallery.png), [process board](review/1B/revision/process.png), [threshold](review/1B/revision/threshold.png) and [workstation fit](review/1B/revision/fit.png). Cycles inspection lighting only. The workstation appears in the fit view only. No new projects or testimonials were fabricated. No glowing interface, interactive placeholders or likeness assets.
+- Owner approved the revised shell and authorized the Phase 1C revision only.
+
+## Prior Phase 1D study — superseded by the spatial direction
+
+The following record describes the previous preview only.
+
+- Created the private [film](review/1D/pov/Cut.mp4) and player in review/1D/pov/. Kinetic text and a first-person push toward the laptop lead into a 19-frame rolling edit. All three floating controls point to demonstration chapters. Real client links await verified projects.
+- Ran Python scene generation, plates.py, last.py, compose.py and validate_cut.py from review/1D/pov/ with the project root as working directory. [FFmpeg checks](review/1D/pov/cut-check.json) found 480 distinct decodable frames at 24 fps and no audio. Inspected the [sequence](review/1D/pov/cut-review.jpg) and [desktop composition](review/1D/pov/chapters.jpg). No likeness media in the new render.
+- Ran node review/1D/pov/test.cjs with isolated headless Chrome after the sandboxed launch failed. Browser assertions passed for embedded MP4 integrity, playback, all chapter targets, arrow stepping, reduced-motion layout, emulated touch and widths 320, 390, 768 and 1024. Desktop capture at 1280. No physical mobile testing or production performance claims.
+- Updated README.md, ROADMAP.md, ASSET_MANIFEST.md, EDITOR_VIDEO.md and this status. Keep private historical studies and review files out of distribution.
+- Lighting remains in 1F and portfolio inventory in 1G. The earlier film is a motion reference.
+
+## Historical checkpoints
+
+The following studies are retained for provenance. Earlier requests for character or generated footage review are closed.
+
+### Retired OpenArt study
+
+The owner authorized OpenArt using the original portrait in place of a character model. One Vivix W1 generation spent the full 40 existing credits. No plan upgrade or publication.
+
+The [six-second silent review](review/1D/video/EDIT-01.mp4) passed [technical validation](review/1D/video/EDIT-01.json). Inspected the [frame sequence](review/1D/video/all-frames.jpg). The chair edge moves aside, the editor blinks and looks down, and the view settles nearly front-on. The face starts right of center and the large OpenArt watermark obscures it. Keep this preview out of production. This route is closed.
+
+## Replacement character
+
+CHAR-01R is a separate unrigged candidate. The original CHAR-01 and CHAR-02 files remain available for comparison. Added scripts/blender/portrait.py and portrait_review.py, assets-source/blender/CHAR-01R.blend, public/models/CHAR-01R.glb and review/1D/revision evidence. Updated README.md, ASSET_MANIFEST.md and PROJECT_STATUS.md. Keep all portrait assets private.
+
+Ran the [Blender rebuild and review](README.md) using the verified owner ZIP for the initial portrait bake and a private copy of the packed bake for later passes. Adjusted the eyelids, cheek and jaw profile, hair coverage, headphone shells, neckline and clothing folds. Added procedural surface normals. The torso, fingers and shoes are inferred. Facial detail still depends on a static front projection. The current model has no independent eyes or lips and requires optimization before web use.
+
+Review [front](review/1D/revision/front.png), [angle](review/1D/revision/angle.png), [profile](review/1D/revision/profile.png), [body](review/1D/revision/body.png), [back](review/1D/revision/back.png) and [GLB verification](review/1D/revision/validation.json). Only neutral inspection lights, no decorative glow or interface. Defer emissive screens, baked light and grading to Phase 1F.
 
 ## Phase 1E rig and motion review
 
@@ -10,7 +72,7 @@ Ran the [rebuild and review commands](README.md). Blender reimported the GLB at 
 
 Review [Idle](review/1E/Idle.mp4), [Typing](review/1E/Typing.mp4) and [HeadTurn](review/1E/HeadTurn.mp4) in Workbench shading. See Cycles views of [seating](review/1E/seat.png), [face](review/1E/face.png), [hands](review/1E/keys.png) and [rear reach](review/1E/shoulder.png). Inspection lighting only, blank screens and duplicate headset hidden. No glow or added interface. The face is static, the keys do not depress and segmented joints can show seams up close. No exhaustive cloth self-collision or browser performance testing.
 
-The owner rejected the current visual style and character model after reviewing Phase 1E. Preserve this checkpoint for comparison. Revisit the character direction with the owner before further modeling or rigging. Keep the likeness local. Phase 1F remains unauthorized.
+The owner rejected the current visual style and character model after reviewing Phase 1E. Preserve this checkpoint for comparison. Keep the likeness local. Phase 1F remains unauthorized.
 
 ## Phase 1D visual review
 

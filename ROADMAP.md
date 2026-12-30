@@ -3,7 +3,7 @@
 
 **Project type:** A completely new, original, scroll-driven 3D portfolio. Do not redesign or overwrite the existing Viral Craft Media website.
 
-**Current authorization:** Phase 0 only. All later phases and asset-production steps require explicit approval from the project owner.
+**Current gate** — Room and workstation revisions approved. Review the private [Phase 1D spatial prototype](review/1D/night/Studio.html). Stop before 1E. No production integration or publication.
 
 **Initial asset state:** Reference images will be supplied by the owner. No finished 3D models, rigs, environments or other production assets are assumed to exist.
 
@@ -60,9 +60,9 @@ Create an experience that feels like an interactive cinematic short film, not a 
 | Chapter | Experience | Signature interaction |
 |---|---|---|
 | 1. The Door | In darkness, a slightly open door emits a narrow shaft of light. Floating typography flanks the doorway. | Scroll opens the door and flies the camera through it. |
-| 2. The Room | A young editor sits at a desk working on a laptop in a personal, atmospheric room. | The camera explores the room in a choreographed first-person movement. |
-| 3. The Editor | The camera moves beside the character, revealing his face and subtle natural movements. | Controlled camera orbit and close-up reveal. |
-| 4. The Timeline | The camera approaches the laptop screen, displaying an original editing workspace. | Timeline scrubbing, preview changes, animated layers and a transition into the display. |
+| 2. The Room | The door reveals a working edit suite with a gallery to the left, a timeline relief ahead and a process board to the right. | Scroll advances the viewpoint, then turns toward each wall. Direct navigation stays available. |
+| 3. The Cut | Visitors explore selected work and editing decisions in the room. | Select a numbered bay, inspect process notes or move to the laptop. |
+| 4. The Timeline | The laptop edits the doorway, studio and animated title footage. | Pause, roll the cut between two clips, resume playback and enter the screen. |
 | 5. Selected Work | Actual video-editing projects emerge in an immersive media environment. | Scroll-driven gallery, project previews and editing breakdowns. |
 | 6. The Finale | The story resolves visually and introduces contact and consultation options. | A cinematic ending with replay and usable navigation. |
 
@@ -75,7 +75,16 @@ The initial copy is:
 
 Use the crossed-out word as an intentional visual narrative device. At the opening, place the typography on opposite sides of the slightly open door, with composition appropriate to the viewport. The door is the focal point. As scrolling begins, typography separates or fades, the hinged door opens, light increases and the camera advances across the threshold. Motion must reverse cleanly when the user scrolls backwards.
 
-The laptop, the seated editor, the face reveal and the interactive editing timeline are essential story beats. Detailed room styling, character likeness, other narrative copy, finale treatment and the precise sequence of portfolio moments require owner approval.
+Keep the walnut doorway and the portrait-free first-person perspective. Preserve the laptop rolling edit as a story beat. Exclude archived characters, likeness media and synthetic performances from distribution.
+
+### Spatial direction
+
+Use [Sihr Salt](https://www.sihrsalt.com/) as the creative benchmark for spatial navigation, depth, changes in viewpoint and purposeful environmental detail. Build an original editing studio around a timeline. Do not copy the elevator, branding, assets or interface. Keep the palette restrained and use physical light and shadow under FRONTEND_DESIGN.md.
+
+- Build a readable room before introducing motion. Each stop needs a subject, a useful action and a clear return route. Let the visitor move or skip directly to work and contact.
+- Use a reversible approach, lateral turn, settled reading position and a push toward the display. Keep screen footage independent of camera travel where appropriate. Synchronize the trim demonstration to progress. Respect pause, sound-off and reduced-motion preferences.
+- In later phases place keyboard and touch controls at project bays, the process board and workstation. Use stable semantic equivalents outside the scene. Never require hover, WebGL or completion of an intro.
+- Content must be real and authorized. Keep unassigned bays closed and rails empty. The earlier [film study](EDITOR_VIDEO.md) is reference material only.
 
 ### Art direction
 
@@ -172,7 +181,7 @@ Ask the owner for only the missing inputs needed for the approved asset batch. D
 
 | Reference | Desired input |
 |---|---|
-| Editor likeness | Clear front, side and three-quarter face photos under comparable lighting; full-body pose and clothing reference if available; confirm permission to use the person's likeness. |
+| Editing sequence | Use original studio renders and animated lettering. No personal photos, generated actors or new recording required. |
 | Door | Exterior and interior views or a clear style reference; desired material, frame, hinge side, handle and opening direction. |
 | Room | Room layout, mood reference, camera-angle references, wall/floor finishes and desired props. |
 | Laptop/workspace | Laptop reference and creative editing UI requirements; reference footage only if authorized. |
@@ -180,27 +189,27 @@ Ask the owner for only the missing inputs needed for the approved asset batch. D
 | Brand/contact | Approved identity assets, contact details, copy and authorized social links. |
 | Environment audio (optional) | Owner-provided or appropriately licensed ambience and sound effects, or approval to create original sound. Keep audio optional and user-controlled. |
 
-Photographs are visual references, not guaranteed complete 3D geometry. Assess available creation tools first. A production-quality rigged likeness may require additional photos, specialist modeling or an approved external asset-production workflow. Never promise a photorealistic character merely because images have been supplied.
+Keep original photos, review media and recognizable derivatives private. Only separately approved exports may ship. No third-party processing, purchases or publication without permission.
 
 ### Required asset inventory
 
-All entries initially carry status **NEEDS ASSESSMENT**. Codex must determine dependencies, availability, feasibility and priorities in Phase 0.
+See [the register](ASSET_MANIFEST.md) for current approvals and historical IDs.
 
 | Asset ID | Asset | Required preparation | Scene |
 |---|---|---|---|
 | ENT-01 | Door and frame | Realistic proportions; separate door leaf and frame; correct hinge pivot, named meshes, UVs, materials | Entrance |
 | ENT-02 | Entry environment | Corridor/threshold geometry, surfaces, camera clearance and controlled light gap | Entrance |
 | ENT-03 | Light and atmospheric setup | Lighting design, shadows, optional bounded particle or volumetric effect | Entrance |
-| ROOM-01 | Room shell | Floor, walls, ceiling, usable entry geometry and unobstructed camera paths | Room |
+| ROOM-01 / ROOM-01R | Existing shell and separate revision | Entry, gallery bays, studio wall, process board, overhead clearance and sightlines | Room |
 | ROOM-02 | Desk | Correct proportions, materials, placement and laptop clearance | Room |
-| ROOM-03 | Chair | Character-compatible height, seated-body placement and materials | Room |
+| ROOM-03 | Chair | Check scale and clearance along the first-person route | Room |
 | ROOM-04 | Laptop | Hinged parts where needed; separate screen mesh, correct UV mapping and display orientation | Room/Timeline |
-| ROOM-05 | Equipment and props | Headphones, camera equipment, cables or owner-approved details; optimized geometry | Room |
-| CHAR-01 | Editor character | Original/authorized likeness, body, face, hair, clothing and suitable topology | Room/Reveal |
-| CHAR-02 | Character rig | Skeleton, skinned meshes, validated joint deformation and seated pose | Room/Reveal |
-| CHAR-03 | Character animation | Loopable idle/breathing and typing; subtle head movement where appropriate | Room/Reveal |
+| ROOM-05 | Existing equipment | Monitor, nearfields, mouse, leads and headphone stand | Room |
+| ROOM-06 | Studio equipment and environmental props | Separate accessory groups, gear storage and process diagrams. Inspect with ROOM-01R and ROOM-02 through ROOM-05 | Room |
+| POV-01 | Spatial direction study | Isolated room navigation, anchored controls, camera turns and laptop edit following approval of revised assets | Room/Reveal/Timeline |
+| POV-02 | Motion and layout assets | Responsive type, fallback layout, camera keyframes, project anchors and edit cues | Room/Reveal/Timeline |
 | MAT-01 | Material library | UVs, PBR maps, texture color spaces, consistent roughness and surface detail | All 3D scenes |
-| UI-01 | Original editor display | Renderable multitrack timeline, preview, playhead and selected controls | Timeline |
+| UI-01 | Original editor display | Synchronize multitrack clips, trim cursor, moving preview, timecode, scopes and playhead | Timeline |
 | MEDIA-01 | Portfolio media | Owner-supplied footage, permissions, optimized videos and poster frames | Portfolio |
 | MEDIA-02 | Portfolio breakdowns | Authorized matched before/after assets, labels and real project descriptions | Portfolio |
 | BRAND-01 | Identity and copy | Approved brand files, fonts, headings and contact details | All |
@@ -208,14 +217,16 @@ All entries initially carry status **NEEDS ASSESSMENT**. Codex must determine de
 
 ### Asset specification and quality gates
 
+Check geometry, text readability, authorized project links and video exports. Character studies, OpenArt and the portrait film are historical only.
+
 - Establish units, axes, coordinate conventions and export settings. Use consistent real-world scale.
 - Name objects, materials, joints, animation clips and export files consistently.
 - Keep source models, textures and creation scripts editable.
 - Position transforms and pivot points correctly. The door's hinge must support natural rotation without clipping the frame.
-- Verify room, doorway and furniture dimensions against the intended character and camera.
+- Verify room, doorway and furniture dimensions against the camera route and screen framing.
 - Use suitable topology and UVs. Distinguish base color, normal, roughness, metallic and other necessary maps with correct color spaces.
-- Rig the character for a believable seated pose; verify joint deformation, hands, keyboard reach and clothing intersections.
-- Validate loopable animation, clip duration, pose continuity and compatibility with exported runtime formats.
+- Check type and link legibility, absence of likeness imagery, camera continuity and the cut to ROOM-04.
+- For video, decode all frames and verify timing and intended audio state. Check forward, reverse, pause and reduced motion across each transition.
 - Optimize assets based on visual importance and measured runtime cost, not arbitrary polygon reduction.
 - Export GLB/glTF and record model size, texture sizes, mesh/triangle counts, material count and animation names where applicable.
 - Check for missing textures, corrupt exports, inverted normals, unintended z-fighting, non-finite transforms and scale errors.
@@ -250,16 +261,16 @@ Steps:
 
 Execute substeps separately:
 - 1A. Review entrance references; produce and validate the door, doorway, entry geometry and proposed material palette.
-- 1B. Build the room shell and camera-clearance layout; validate doorway connection and room proportions.
-- 1C. Model desk, chair, laptop and essential props; validate character seating scale and screen UVs.
-- 1D. Produce the original/authorized editor likeness, topology, hair and clothing; obtain visual approval before rigging.
-- 1E. Rig the character and create seated idle, typing and subtle head-motion clips. Validate looping, deformation and hand placement.
-- 1F. Prepare materials, light studies, runtime exports, poster textures and an isolated asset-preview workflow. Optimize approved models and run export integrity checks.
+- 1B. **Revision approved.** Preserve ROOM-01R and the original shell separately. Retain the doorway, numbered gallery, timeline relief, process board and validated route.
+- 1C. **Revision approved.** Retain ROOM-06 and the original furniture as separate assets, assembled at identity with ROOM-01R.
+- 1D. **Revision awaiting approval.** Present the reversible camera route, anchored inspection controls, project studies and 19-frame laptop edit in a standalone player. Review the night mood and five detail hotspots. Request authorized project files and permissions in 1G. Stop for approval.
+- 1E. After revised preview approval and separate authorization, prepare POV-02. Record normalized camera, type, focus, project and trim cues. Validate isolated forward/reverse playback, rapid seeks, pauses, responsive composition and reduced motion. Stop before 1F.
+- 1F. Prepare procedural materials, screen emission, baked environment lighting, matching color grade, runtime exports and isolated asset previews. Optimize approved assets and verify export integrity.
 - 1G. Inventory portfolio media. Prepare authorized assets when supplied; mark unavailable assets explicitly and request them before their required implementation.
 
-**For each substep:** Create editable sources and runtime exports, inspect/measure results, provide review evidence, update manifest, then STOP for approval of that batch. Do not start the next batch automatically.
+**For each substep:** Retain editable sources or generation records and the deliverables for that gate, inspect/measure results, provide review evidence, update manifest, then STOP for approval of that batch. Do not start the next batch automatically.
 
-**Acceptance criteria:** All assets required for the first integrated scenes are approved, valid, appropriately scaled and ready for runtime use. Later media requirements are tracked, not fabricated. A technically inadequate character or export blocks its dependent scene.
+**Acceptance criteria:** All assets required for the first integrated scenes are approved, valid, appropriately scaled and ready for runtime use. Later media requirements are tracked, not fabricated. A technically inadequate video or export blocks its dependent scene.
 
 **Gate:** STOP. Ask for Phase 2 approval.
 
@@ -299,46 +310,43 @@ Steps:
 
 ### Phase 4 — Scene 2: The Editor's Room
 
-**Entry:** Approved entrance and room/character assets.
+**Entry:** Approved entrance, room, POV-01 and POV-02.
 
 Steps:
 1. Connect the room to the doorway with a consistent spatial layout.
 2. Assemble approved desk, chair, laptop and props.
-3. Position the character in the approved seated pose and integrate approved idle/typing loops.
+3. Guide the visitor past the chair with a view of the project bays, process board and workstation. Preserve clear sightlines through each turn.
 4. Configure laptop emissive/area-light approximation, environmental lighting and shadows for convincing depth.
-5. Choreograph the first reveal of the room and establish the camera route towards the editor.
+5. Settle at the gallery, board and desk before changing focus. Preserve reverse paths and provide direct stops via a compact timeline navigator.
 6. Tune materials, motion, scale, sound-off behavior and rendering cost.
-7. Inspect the scene from the doorway, editor-facing angle and several camera checkpoints.
+7. Inspect the route from the doorway, beside the chair and at the laptop.
 
-**Acceptance criteria:** Environment matches approved direction; character appears naturally seated and working; laptop and hands align believably; lighting supports readability; no obvious collisions or missing assets; entrance transition remains intact.
+**Acceptance criteria:** The route is clear, the laptop remains readable and both transitions work in either direction.
 
 **Gate:** STOP. Obtain approval of the room preview.
 
-### Phase 5 — Scene 3: Character reveal
+### Phase 5 — Scene 3: The Cut
 
-**Entry:** Approved room and character.
+**Entry:** Approved room transition and POV-02 package.
 
-Steps:
-1. Refine camera target, FOV and controlled orbit from the room reveal toward the editor.
-2. Frame the character's face with a believable cinematic angle and natural lighting.
-3. Synchronize subtle idle/head movement without implying unapproved dialogue or lip-sync.
-4. Blend the orbit toward the laptop approach; avoid passing through the chair, desk or character.
-5. Tune motion to minimize disorientation, including a simplified responsive/reduced-motion composition.
-6. Inspect stop, reverse and fast-scroll states as well as all intermediate camera keyframes.
+1. Anchor project controls to the numbered gallery bays and authorized notes to the process rails. Use verified destinations from 1G. Hold the camera during focus, reading and playback.
+2. Use semantic links with visible focus and touch targets. Provide the same destinations in a static list on small screens, with reduced motion or without WebGL.
+3. Turn back to the desk and push toward ROOM-04. Keep ambient footage pausable. Match the display to the first timeline cue.
+4. Test rapid and reverse scrolling, stops, resizing, both orientations, chapter re-entry and both transition boundaries.
 
-**Acceptance criteria:** Face reveal is clear and consistent with approved reference; movement feels choreographed; no geometry intersection, distracting animation loop or abrupt change of camera orientation.
+**Acceptance criteria:** Text remains legible, all links work by keyboard and touch, focus survives reversal, and users can reach the timeline without motion.
 
-**Gate:** STOP. Obtain approval of character reveal before timeline implementation.
+**Gate:** STOP. Obtain approval of The Cut before timeline implementation.
 
 ### Phase 6 — Scene 4: Enter the editing timeline
 
-**Entry:** Approved camera motion and laptop screen mesh.
+**Entry:** Approved The Cut sequence, POV-02 cues, camera motion and laptop screen mesh.
 
 Steps:
 1. Design an original video-editing display with recognizable functional concepts: preview, timeline, video/audio tracks, clips, playhead and optional grading controls.
 2. Create reusable screen content and map it correctly onto the laptop screen. Select a suitable texture/overlay technique after testing legibility and performance.
-3. Bind playhead and preview progression to the story timeline. Use user-authorized media or original test media.
-4. Animate clip and track changes; provide an accessible DOM alternative where interaction is essential.
+3. Drive footage, thumbnails, timecode, scopes and playhead from the same scroll position. Use the approved self-edit sequence as a demonstration, separate from client work.
+4. Pause playback, trim the studio-to-title cut, compare outgoing and incoming frames, then resume across the revised cut. Reverse restores the original cut. Provide accessible controls for essential interactions.
 5. Choreograph the camera approaching the screen and crossing into a digital portfolio space using a seamless scale, mask or matched transition.
 6. Validate frame synchronization, loading, media fallback, scrolling backwards and camera continuity.
 
@@ -352,7 +360,7 @@ Steps:
 
 Steps:
 1. Confirm project inventory, categories, descriptions, genuine results and media rights; never invent work.
-2. Optimize media and generate appropriate posters from supplied footage.
+2. Reuse the same project IDs and destinations as the gallery bays in The Cut. Optimize authorized footage and prepare playback fallbacks.
 3. Design the immersive gallery: floating frames, scroll-driven depth or pinned horizontal sequence as suited to the approved narrative.
 4. Add real project details and accessible preview/open/close controls. Ensure only the intended video plays; pause off-screen media.
 5. Add approved editing breakdowns, using matched before/after assets where available. Implement keyboard-accessible comparison controls.
@@ -407,7 +415,7 @@ Steps:
 
 - Validate story frames at 0%, 25%, 50%, 75% and 100% of each chapter, plus any critical transition points.
 - Test reversing, rapidly scrolling, stopping mid-animation, resizing and entering via a direct navigation control.
-- Inspect lighting, text legibility, character pose, collision/clipping, flickering, texture seams, screen orientation and continuity.
+- Inspect lighting, text legibility, video continuity, collision/clipping, flickering, texture seams, screen orientation and continuity.
 - Ensure animations do not permanently hide content when scripts or assets fail.
 
 ### Performance
@@ -448,16 +456,16 @@ Suggested statuses: NEEDS ASSESSMENT → AWAITING REFERENCES → IN PRODUCTION �
 ### PROJECT_STATUS.md
 Authorized phase/substep, completed work, changed files, accepted assets, unresolved issues, technical decisions, validation results, owner approvals and exact proposed next step.
 
-Starting status: **Phase 0 — authorized; Phase 1–9 — not authorized.**
+Historical starting status: **Phase 0 — authorized; Phase 1–9 — not authorized.**
 
 ### ROADMAP.md
 Maintain this roadmap as the approved execution contract. Propose revisions when requirements change; do not silently change scope or remove approval gates.
 
 ---
 
-## 8. Initial instruction to Codex
+## 8. Historical Phase 0 instruction (completed)
 
-**Execute Phase 0 only.**
+The original Phase 0 scope is recorded below. Current authorization appears at the top.
 
 Read and aggressively follow `AGENTS.md` and `FRONTEND_DESIGN.md`, inspect the repository and references, verify available tools, prepare the asset inventory and project documentation, and report what inputs are required for the first asset batch.
 

@@ -1,5 +1,8 @@
 # Private references and recognizable character assets
 /assets-source/references/
+/assets-source/media/EDIT-*/
+/public/videos/EDIT-*
+/public/images/EDIT-*
 /assets-source/blender/CHAR-*/
 /assets-source/blender/CHAR-*.blend
 /assets-source/textures/CHAR-*/
