@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beyond the Door • Viral Craft Media</title>
+<style>
+:root{color-scheme:dark;--paper:#f6f1e7;--red:#ff653f;--muted:#c7c3bd;--black:#101010;--mono:Consolas,monospace;--g:clamp(16px,3.2vw,68px)}
+*{box-sizing:border-box}body{margin:0;background:#090909;color:var(--paper);font:16px Arial,sans-serif;height:calc(100dvh + 8300px);scrollbar-color:#888 #181818}
+button,input{cursor:pointer;color:inherit;background:none;border:none;font:inherit;min-height:44px;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+button:hover{color:var(--red)}[hidden]{display:none!important}
+main{position:fixed;inset:0;display:grid;grid-template-rows:62px minmax(0,1fr) auto}
+header,footer,nav,.row,.detailhead{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 var(--g);background:var(--black);border-bottom:1px solid #333}
+.brand{font-weight:1000;letter-spacing:-.065em;font-size:19px}.brand i{font-style:normal;color:var(--red)}
+.mono,output,.tag,nav b,.pin em{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.row{gap:22px}.row button{font-size:14px;font-weight:600}
+#play:before{content:'▶';font-size:12px;color:var(--red);margin-right:9px}
+#play[aria-pressed=true]:before{content:'Ⅱ'}
+#scene{position:relative;overflow:hidden;isolation:isolate;background:#080808}
+#plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:16/9;container-type:inline-size}
+canvas{display:block;width:100%;height:100%}
+#hero{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:0 6.2%;font-size:6.65cqw;font-weight:1000;letter-spacing:-.068em;line-height:.9}
+#hero div{width:30%;position:relative}#hero div:first-child{text-align:right}
+del{text-decoration-color:var(--red);text-decoration-thickness:.062em}
+#prompt{position:absolute;bottom:calc(var(--crop,0px) + 6%);left:50%;transform:translateX(-50%);white-space:nowrap;padding:0 20px;color:var(--paper);background:#111;letter-spacing:.07em}
+#prompt:hover,#prompt b{color:var(--red)}
+#spots{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;min-width:44px;transform:translate(-50%,-50%);z-index:1}
+.pin em{display:grid;place-items:center;background:var(--red);color:#111;width:31px;height:31px;border:1px solid #151515;font:23px Arial;border-radius:50%}
+.pin span{position:absolute;top:calc(100% - 2px);white-space:nowrap;letter-spacing:-.02em;padding:7px 10px;background:#101010;font-size:14px;font-weight:bold;color:white}
+.pin:hover em,.pin:focus-visible em{background:var(--paper)}
+.pin:hover span,.pin:focus-visible span{color:var(--red)}
+.pin:hover,.pin:focus-visible{z-index:3}
+#aside{position:absolute;left:var(--g);bottom:calc(var(--crop,0px) + 8%);padding:12px 18px;background:#101010;font-weight:900;letter-spacing:-.05em;font-size:clamp(24px,3.8vw,65px);pointer-events:none}
+#aside i{color:var(--red);font-style:normal}
+footer{background:var(--black);padding:8px var(--g) 12px;display:block}
+#track{height:30px;display:flex;align-items:center;gap:18px}
+#scrub{flex:1;min-width:0;appearance:none;height:30px;min-height:30px;margin:0}
+#scrub::-webkit-slider-runnable-track{background:#494949;height:3px}
+#scrub::-webkit-slider-thumb{appearance:none;width:5px;height:22px;margin-top:-10px;background:var(--red)}
+output{font-variant-numeric:tabular-nums;letter-spacing:0}
+nav button{display:flex;gap:9px;align-items:center;font-size:clamp(13px,1.12vw,19px);color:var(--muted);font-weight:600}
+nav b{font-size:11px;color:#a4a19a}nav [aria-current],nav [aria-current] b,#chapter{color:var(--red)}
+#links,#caption{display:none}
+#caption strong{font-size:clamp(26px,7vw,40px);letter-spacing:-.055em}
+#caption span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){del{position:relative;text-decoration:none}del:after{content:'';position:absolute;left:0;right:0;top:53%;height:.066em;background:var(--red);transform-origin:left;animation:line .55s .25s both}@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+dialog{background:#151515;color:inherit;border:1px solid #514d47;padding:0;width:min(90vw,840px);max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#000c}body:has(dialog[open]){overflow:hidden}
+.detailhead,.copy{padding:10px 24px}.detailhead button{font-size:16px;min-width:60px}
+#detailMedia{display:block;width:100%;max-height:47dvh;object-fit:contain;background:black}
+h2{margin:9px 0 6px;font-size:clamp(24px,3vw,44px);letter-spacing:-.05em}
+p{line-height:1.5;color:var(--muted);margin:8px 0 14px}
+.copy button{margin-right:24px;color:var(--red);font-weight:bold}
+#list{padding:4px 24px 20px}
+#list button{display:block;text-align:left;width:100%;padding:11px 0;border-top:1px solid #494949}
+#list b{margin-right:18px;color:var(--red)}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){.pin span{transition:transform .2s}.pin:hover span{transform:translateY(3px)}}
+@media(max-width:860px){nav b,.title{display:none}nav button{font-size:13px}#aside{font-size:22px}.pin span{font-size:12px;padding:5px}}
+@media(max-width:650px),(max-height:480px){
+main{grid-template-rows:50px minmax(0,1fr) auto}.brand{font-size:15px}.row{gap:14px}.row button{font-size:13px}footer{padding-block:3px}nav button{font-size:12px}#hero{font-size:6cqw}
+.pin span{display:none}#prompt{bottom:calc(var(--crop,0px) + 1%);font-size:11px;min-height:38px}
+}
+@media(max-width:650px) and (orientation:portrait){
+#scene{display:flex;flex-direction:column;justify-content:center;gap:8px}
+#caption{display:block;padding:0 var(--g) 10px}
+#spots{display:none}
+#links{min-height:min(132px,28dvh)}
+@media(max-height:700px){#caption span{display:none}#caption{padding-bottom:0}#links{min-height:94px}}
+@media(max-height:545px){#caption{display:none}#links{min-height:80px;max-height:80px!important}}
+
+#plate{position:relative;left:auto;top:auto;transform:none;width:100%!important}
+#links{display:flex;flex-direction:column;padding:0 var(--g);max-height:33dvh;overflow:auto}
+#links button{text-align:left;border-top:1px solid #444;font-weight:bold;font-size:16px}
+#links button:after{content:'↗';float:right;color:var(--red)}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{justify-content:center}
+#aside{font-size:15px;padding:6px;bottom:3%}
+#hero{font-size:6.45cqw;padding:0 5%}
+#prompt{display:none}
+}
+@media(max-height:480px){main{grid-template-rows:44px minmax(0,1fr) 53px}#track{display:none}nav{gap:12px;overflow:auto}.pin em{width:23px;height:23px;font-size:18px}#aside{display:none}}
+.pin em{width:22px;height:22px;border:1px solid var(--paper);background:#121212;color:var(--paper);font:16px Arial}
+.pin:hover em,.pin:focus-visible em{color:#101010;background:var(--red);border-color:var(--red)}
+@media (hover:hover) and (pointer:fine){.pin span{visibility:hidden;pointer-events:none}.pin:hover span,.pin:focus-visible span{visibility:visible}}
+#media{position:relative;margin:auto;width:min(100%,83dvh);aspect-ratio:16/9}
+#media img{display:block;width:100%;height:100%;object-fit:contain;max-height:none}
+#media:has(#before:not([hidden])){touch-action:pan-y;cursor:ew-resize;user-select:none}
+#before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+#split{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--paper)}
+#adjust{width:100%;margin:0;accent-color:var(--red)}
+#change{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono)}
+#change output{color:var(--red)}
+@media(max-width:650px){.copy,.detailhead{padding:8px 14px}.copy button{font-size:14px;margin-right:12px}}
+.pin em{background:#eec477;color:#15110b;border-color:#ffe2a8}
+.pin:hover em,.pin:focus-visible em{background:#fff2ce;border-color:#15110b}
+.pin:hover span,.pin:focus-visible span{color:#ffda93}
+#punch{position:absolute;inset:0;pointer-events:none}
+#punch button{position:absolute;pointer-events:auto;top:58%;left:50%;transform:translate(-50%,-50%);background:#eec477;color:#16120b;padding:0 14px;font-size:14px;font-weight:bold}
+#punch input{position:absolute;pointer-events:auto;left:14%;top:66%;width:74%;height:17%;margin:0;opacity:0;cursor:ew-resize}
+#punch input:focus-visible,#punch input:hover{opacity:1;accent-color:#ffd58c}
+@media(max-width:650px){#punch{display:none}}
+dialog:has(#editor:not([hidden])){width:min(96vw,1060px);background:#17191d;border-color:#444955}
+#editor{--blue:#95caff;padding:0 12px 12px;font-size:14px}
+#editor button{padding:0 10px;font-size:14px}
+#editor button:hover:not(:disabled){background:#414652;color:#fff}
+#editor button:disabled{opacity:.45;cursor:default}
+#panels{display:grid;grid-template-columns:23% 1fr;gap:4px}
+#bin,#monitor,#sequence{background:#25282e}
+#bin{padding:14px 6px;overflow:auto}
+#bin strong{padding-left:10px}
+#sources{margin-top:12px}
+#sources button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:54px}
+#sources img{width:36%;aspect-ratio:16/9}
+#sources [aria-current=true]{background:#384350;color:var(--blue)}
+#screen{background:#070809;aspect-ratio:16/9;margin:auto;position:relative;width:min(100%,73dvh);container-type:inline-size}
+#take,#titling{width:100%;height:100%;position:absolute;inset:0}
+#titling{display:flex;align-items:center;padding:6%;font-size:11cqw;font-weight:900;letter-spacing:-.05em;line-height:.96}
+#titling b{font-size:30cqw;color:var(--red);margin-right:3%}
+#transport,#tools,#rollLabel{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+#length,#tc,#delta{font:13px Consolas,monospace;color:var(--blue);white-space:nowrap}
+#tc,#tools strong{margin-right:auto}#length{margin-left:auto}
+#run{min-width:88px;color:var(--blue)}
+#sequence{margin-top:4px;padding-bottom:10px}
+#tracks{position:relative;margin:0 14px 0 48px;padding-top:29px}
+#tracks b{position:absolute;left:-34px;top:44px;color:var(--blue)}
+#clips{height:48px;display:flex}
+#clips span{overflow:hidden;white-space:nowrap;line-height:44px;padding-left:0;text-indent:7px;border-right:2px solid #111;background:#3b628a;font-weight:bold}
+#clips span.type{background:#80548a}
+#clips span.active{outline:2px solid white;outline-offset:-2px}
+#cursor{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;cursor:ew-resize}
+#cursor::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+#cursor::-moz-range-thumb{opacity:0}
+#needle{position:absolute;top:8px;bottom:-4px;width:2px;background:var(--blue);pointer-events:none}
+#needle:before{content:'';position:absolute;left:-6px;border:7px solid transparent;border-top:11px solid var(--blue)}
+#roll{flex:1;min-width:40px;accent-color:var(--blue)}
+#delta{min-width:86px;text-align:right}
+#tip{color:#c5cbd3;padding:0 12px;line-height:1.4;font-size:13px}
+@media(max-width:740px),(max-height:560px){#panels{display:block}#bin,#length,#tools strong{display:none}#editor{padding:0 4px 5px}#tools,#transport,#rollLabel{gap:0;padding:0 5px}#editor button{padding:0 7px}#run{min-width:65px}#clips span{font-size:0;text-indent:4px}#clips span:before{content:attr(data-short);font-size:11px}#screen{width:min(100%,63dvh)}}
+</style>
+<main>
+<header><div class="brand">VIRAL CRAFT<i> / </i>MEDIA</div><div class="mono title">BEYOND THE DOOR</div>
+<div class="row"><button id="play" aria-pressed="false">Play tour</button><button id="index">Index ＋</button></div></header>
+<section id="scene" aria-label="Interactive editing studio">
+<div id="caption"><strong></strong><span></span></div><div id="plate">
+<canvas width="1280" height="720" aria-label="A walnut door opens into an editing studio with three demonstration bays, equipment shelves and a working edit timeline."></canvas>
+<div id="hero"><div>A KID<br>WITH</div><div><del>DREAMS</del><br>GOALS.</div></div>
+<div id="aside" hidden></div>
+<div id="punch" hidden><button>▶ Play & edit</button><input type="range" min="0" max="100" aria-label="Choose timeline position and press Enter to edit"></div><div id="spots"></div>
+<button id="prompt" class="mono">Scroll to enter <b>↓</b></button>
+</div>
+<div id="links"></div>
+</section>
+<footer>
+<div id="track"><span class="mono" id="chapter"></span><input id="scrub" type="range" aria-label="Scrub the studio walkthrough" min="0" max="516" step="1" value="0"><output></output></div>
+<nav aria-label="Studio stops"></nav>
+</footer>
+</main>
+<dialog aria-labelledby="heading"><div class="detailhead"><span class="mono" id="kind">Studio index</span><button id="close">Close ×</button></div>
+<div id="media"><img id="detailMedia" alt=""><img id="before" alt="" hidden><div id="split" hidden></div></div><div class="copy"><h2 id="heading"></h2><p></p><div id="control" hidden><label id="change" for="adjust"><span></span><output id="readout"></output><span></span></label><input type="range" id="adjust" min="0"></div><button id="jump"></button><button id="replay">Play study</button></div>
+<section id="editor" hidden aria-label="Sequence editor">
+<div id="panels">
+<div id="bin"><strong>Project / Studio</strong><div id="sources"></div></div>
+<div id="monitor"><div id="screen"><img id="take" alt=""><div id="titling"></div></div>
+<div id="transport"><output id="tc"></output><button id="prev" aria-label="Previous frame">◀Ⅰ</button><button id="run">▶ Play</button><button id="next" aria-label="Next frame">Ⅰ▶</button><span id="length"></span></div></div>
+</div>
+<div id="sequence">
+<div id="tools"><strong>Sequence 01</strong><button id="razor">Split</button><button id="lift">Delete</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<div id="tracks"><b>V1</b><div id="clips"></div><input id="cursor" type="range" min="0" max="173" aria-label="Sequence playhead"><div id="needle"></div></div>
+<label id="rollLabel">Roll cut <input id="roll" type="range" min="0" max="19" value="0" aria-label="Frames earlier"><output id="delta"></output></label>
+<div id="tip" role="status"></div>
+</div></section><div id="list"></div></dialog>
+<script>
+const frames=__FRAMES__, stills=__STILLS__, poses=__POSES__;
+const $=s=>document.querySelector(s),on=(node,event,f)=>node.addEventListener(event,f);
+const nav=$('nav'),plate=$('#plate'),stage=$('#scene'),hero=$('#hero'),spots=$('#spots'),links=$('#links'),dialog=$('dialog'),scrub=$('#scrub'),play=$('#play'),photo=$('#detailMedia'),aside=$('#aside'),ctx=$('canvas').getContext('2d',{alpha:false});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const stops=[0,86,134,267,324,421,516],names=['Door','Studio','Work','Light','Desk','Trim','Finale'];
+const chapters=[
+ ['Opening shot','A slow approach gives the door time to open. Watch the room take over the frame as the camera crosses the threshold.',0,70,32],
+ ['Studio reveal','The desk anchors the turn. Follow the camera from the numbered bays across the room to the equipment recess.',134,211,166],
+ ['The 19-frame cut','A rolling edit shortens the studio shot and extends the title by the same amount. Watch the edit point move while the total duration stays fixed.',380,516,416],
+ ['After hours','Slide across the same camera angle. Watch the light fall away from the walls and settle on the desk.',267,0,86],
+ ['Edit timeline','Shift the cut by up to 19 frames. The title takes the time you remove from the studio shot.',324,0,421]
+];
+const hot=[
+ [86,10,-1.46,1.25,-3.78,'Work',-2],
+ [86,10,2.08,1.16,-4.39,'Desk',-4],
+ [134,11,-1.47,1.04,-1.02,'Opening',0],[134,11,-1.47,1.04,-2.4,'Studio reveal',1],[134,11,-1.47,1.04,-3.78,'The cut',2],
+ [267,13,3.12,1.40,-2.48,'Compare light',3],
+ [324,13,2.08,.916,-4.13,'Edit timeline',4]
+];
+const clamp=(x,l=0,h=516)=>Math.max(l,Math.min(h,x)), pad=n=>String(n).padStart(2,'0');
+const btn=(parent,text,fn)=>{let b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b};
+let now=0,goal=0,at=-1,manual=false,motion=null,playing=false,hold=0,elapsed=0,modalTick=0,activeKey='',lastScroll=-1,frameWanted=-1,buffer=new Map();
+const active=f=>stops.reduce((k,x,i)=>Math.abs(x-f)<Math.abs(stops[k]-f)?i:k,0);
+function size(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ plate.style.width=Math.min(Math.max(w,h*16/9),w*1.06,h*1.91)+'px';
+ plate.style.setProperty('--crop',Math.max(0,(plate.offsetHeight-h)/2)+'px');
+ if(at>=0)paintLabels(at);
+}
+function stop(){
+ playing=false;motion=null;hold=0;
+ play.textContent=at===516?'Replay':'Play tour';
+ play.setAttribute('aria-pressed','false')
+}
+function sync(f){
+ const y=Math.round(f/516*(document.documentElement.scrollHeight-innerHeight));
+ if(scrollY!==y){lastScroll=y;window.scrollTo(0,y)}
+}
+function go(f,quick=false){
+ stop();goal=clamp(f);
+ if(quick||reduce.matches||Math.abs(goal-now)<2){now=goal;sync(goal);request(now);return}
+ motion={a:now,b:goal,t:performance.now(),d:clamp(Math.abs(goal-now)*16,550,3600)}
+}
+const editor=$('#editor'),run=$('#run'),cursor=$('#cursor'),roll=$('#roll'),clips=$('#clips'),tip=$('#tip');
+const shots=['Door','Studio','Question','Title'],thumb=[24,86,421,516],tc=f=>'00:'+pad(Math.floor(f/24))+':'+pad(f%24);
+let seq=[],cuts=[],past=[],pos=0,timer=0,rolled=0,custom=false;
+function original(v){
+ const n=100-v;
+ seq=Array.from({length:174},(_,i)=>({id:i<39?0:i<n?1:i<123?2:3,f:i}));
+ cuts=[0,39,n,123];rolled=v;custom=false;
+}
+original(0);
+function freeze(){cancelAnimationFrame(timer);timer=0;run.textContent='▶ Play'}
+function display(f){
+ pos=clamp(Math.round(f),0,seq.length-1);
+ const {id,f:t}=seq[pos],image=$('#take'),type=$('#titling');
+ image.hidden=id>1;type.hidden=id<2;
+ if(id<2){
+   image.src=frames[id===0?Math.round(8+t*1.54):69+t-39];image.alt=shots[id];
+ }else{
+   type.innerHTML=id===2?'WHERE SHOULD<br>THIS SHOT END?':'<b>'+pad(Math.min(rolled,Math.round((t-123)*rolled/15)))+'</b> FRAMES<br>EARLIER.';
+   if(!rolled&&id===3)type.textContent='THE ORIGINAL CUT.';
+ }
+ cursor.value=pos;cursor.setAttribute('aria-valuetext',shots[id]+' · '+tc(pos));
+ $('#tc').value=tc(pos);$('#needle').style.left=(100*pos/Math.max(1,seq.length-1))+'%';
+ const selected=cuts.findLastIndex(c=>c<=pos);
+ [...clips.children].forEach((el,i)=>el.classList.toggle('active',i===selected));
+ [...$('#sources').children].forEach((b,i)=>b.setAttribute('aria-current',String(i===id)));
+ $('#razor').disabled=cuts.includes(pos);$('#lift').disabled=cuts.length<2;
+}
+function rebuild(f,msg){
+ freeze();clips.replaceChildren();cursor.max=seq.length-1;
+ cuts.forEach((a,i)=>{
+   const el=document.createElement('span'),id=seq[a].id;
+   el.style.width=(100*((cuts[i+1]??seq.length)-a)/seq.length)+'%';
+   el.textContent=shots[id];el.dataset.short=['01','02','03','04'][id];if(id>1)el.className='type';clips.append(el)
+ });
+ $('#length').textContent=tc(seq.length)+' / 24 fps';roll.disabled=custom;roll.value=rolled;
+ $('#delta').value=rolled+' f earlier';$('#undo').disabled=!past.length;
+ [...$('#sources').children].forEach((b,i)=>b.disabled=!seq.some(s=>s.id===i));
+ tip.textContent=msg;display(f)
+}
+function saveEdit(){past.push({seq:seq.slice(),cuts:cuts.slice(),pos,rolled,custom});if(past.length>60)past.shift()}
+function seekEdit(f){freeze();display(f)}
+shots.forEach((s,i)=>{const b=btn($('#sources'),s,()=>seekEdit(seq.findIndex(t=>t.id===i)));const img=new Image();img.src=frames[thumb[i]];img.alt='';b.prepend(img)});
+cursor.oninput=()=>seekEdit(+cursor.value);
+$('#prev').onclick=()=>seekEdit(pos-1);$('#next').onclick=()=>seekEdit(pos+1);
+run.onclick=()=>{
+ if(timer)return freeze();
+ if(pos===seq.length-1)display(0);
+ const start=performance.now(),a=pos;run.textContent='Ⅱ Pause';
+ function step(t){
+   const f=a+Math.floor(Math.max(0,t-start)*.024);
+   if(f!==pos)display(f);
+   if(f>=seq.length-1)return freeze();
+   timer=requestAnimationFrame(step);
+ }
+ timer=requestAnimationFrame(step)
+};
+$('#razor').onclick=()=>{
+ if(cuts.includes(pos))return;
+ saveEdit();cuts.push(pos);cuts.sort((a,b)=>a-b);custom=true;
+ rebuild(pos,'Split at '+tc(pos)+'. Delete removes the selected section and closes the gap. Undo to roll again.')
+};
+$('#lift').onclick=()=>{
+ if(cuts.length<2)return;
+ saveEdit();
+ const i=cuts.findLastIndex(c=>c<=pos),a=cuts[i],n=(cuts[i+1]??seq.length)-a;
+ seq.splice(a,n);cuts.splice(i,1);cuts=cuts.map(x=>x>a?x-n:x);custom=true;
+ rebuild(a,'Removed '+n+' frames. Undo to bring them back.')
+};
+$('#undo').onclick=()=>{if(past.length){({seq,cuts,pos,rolled,custom}=past.pop());rebuild(pos,'Undid the last change.')}};
+$('#reset').onclick=()=>{saveEdit();original(0);rebuild(0,'Original sequence restored.')};
+let rolling=false;
+roll.oninput=()=>{if(!rolling)saveEdit();rolling=true;original(+roll.value);rebuild(100-rolled,'The title starts '+rolled+' frames earlier. Total length stays the same.')};
+roll.onchange=()=>rolling=false;
+on(dialog,'keydown',e=>{
+ if(editor.hidden||e.target.tagName==='INPUT'||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekEdit(pos+(e.key==='ArrowLeft'?-1:1))}
+ if(e.key.toLowerCase()==='c')$('#razor').click();
+ if(e.key==='Delete')$('#lift').click()
+});
+on(dialog,'close',()=>{freeze();editor.hidden=true});
+function openEdit(){
+ $('#kind').textContent='Viral Craft  /  Edit workspace';
+ dialog.setAttribute('aria-label','Edit workspace');dialog.removeAttribute('aria-labelledby');
+ $('#media').hidden=$('.copy').hidden=$('#list').hidden=true;editor.hidden=false;
+ if(!dialog.open)dialog.showModal();
+ rebuild(pos,'Scrub the track, split at the playhead or roll the Studio cut up to 19 frames earlier.');
+ run.focus({preventScroll:true});dialog.scrollTop=0
+}
+$('#punch button').onclick=()=>{explore(4);if(!timer)run.click()};
+const entry=$('#punch input');
+function enterTimeline(){
+ pos=Math.round(+entry.value/100*(seq.length-1));explore(4)
+}
+entry.onclick=enterTimeline;
+entry.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enterTimeline()}};
+
+function explore(k){
+ stop();goal=now=at;sync(at);
+ if(k===4)return openEdit();
+ dialog.removeAttribute('aria-label');dialog.setAttribute('aria-labelledby','heading');const [title,desc,start,end,img]=chapters[k];
+ $('#heading').textContent=title;$('#kind').textContent=end?'Studio study  /  0'+(k+1):'Interactive study';
+ $('#list').hidden=true;$('.copy').hidden=photo.hidden=false;
+ $('dialog p').textContent=desc;photo.alt=title;
+ photo.src=frames[img];
+ $('#media').hidden=false;
+ const light=k===3, slider=$('#adjust'), before=$('#before'), line=$('#split');
+ before.hidden=line.hidden=!light;
+ $('#control').hidden=!!end;
+ if(light){
+  if(light)before.src=stills.before;
+  slider.max=light?100:19;slider.value=light?50:0;
+  slider.setAttribute('aria-label',light?'Original light visible':'Frames trimmed');
+  $('#change span').textContent=light?'Night only':'As shot';
+  $('#change span:last-child').textContent=light?'Original only':'Earlier';
+  slider.oninput=()=>{
+    const v=+slider.value, label=light?v+'%':v+' frame'+(v===1?'':'s')+' earlier';
+    $('#readout').value=label;slider.setAttribute('aria-valuetext',light?label+' original':label);
+    if(light){before.style.clipPath='inset(0 '+(100-v)+'% 0 0)';line.style.left=v+'%'}
+
+  };
+  slider.oninput();
+ }
+ $('#jump').textContent=end?'Go to sequence →':light?'See the room →':'Watch the edit →';
+ $('#jump').onclick=()=>{dialog.close();go(end?start:light?86:421)};
+ $('#replay').hidden=!end;
+ $('#replay').onclick=()=>{
+    if(modalTick){clearInterval(modalTick);modalTick=0;$('#replay').textContent='Play study';return}
+    let k=start;$('#replay').textContent='Pause study';
+    modalTick=setInterval(()=>{photo.src=frames[k++];if(k>end){clearInterval(modalTick);modalTick=0;$('#replay').textContent='Replay study'}},1000/24);
+ };
+ $('#replay').textContent='Play study';
+ if(!dialog.open)dialog.showModal();$('#close').focus();dialog.scrollTop=0;
+}
+const media=$('#media');
+function compare(e){
+ const rect=media.getBoundingClientRect();
+ const range=$('#adjust');
+ range.value=Math.round(100*clamp((e.clientX-rect.left)/rect.width,0,1));range.oninput();
+}
+on(media,'pointerdown',e=>{
+ if($('#before').hidden||e.button!==0)return;
+ e.preventDefault();media.setPointerCapture(e.pointerId);compare(e);
+});
+on(media,'pointermove',e=>{if(media.hasPointerCapture(e.pointerId))compare(e)});
+$('#index').onclick=()=>{
+ stop();goal=now=at;sync(at);$('#media').hidden=$('.copy').hidden=photo.hidden=true;$('#heading').textContent='Studio index';$('#list').hidden=false;
+ $('#kind').textContent='Studio index  /  Studies';
+ $('#list').replaceChildren();chapters.forEach((c,i)=>{const b=btn($('#list'),c[0],()=>explore(i));b.innerHTML='<b>'+pad(i+1)+'</b>'+c[0]});
+ dialog.setAttribute("aria-label","Studio index");dialog.removeAttribute("aria-labelledby");dialog.showModal()
+};
+$('#close').onclick=()=>dialog.close();
+on(dialog,'close',()=>{clearInterval(modalTick);modalTick=0});
+$('#prompt').onclick=()=>go(86);
+const navs=stops.map((x,i)=>{const b=btn(nav,names[i],()=>go(x));b.innerHTML='<b>'+pad(i+1)+'</b>'+names[i];return b});
+function project(m,x,y,z){
+ const v=m.map(r=>r[0]*x+r[1]*y+r[2]*z+r[3]);
+ return [50+50*v[0]/v[3],50-50*v[1]/v[3]]
+}
+function paintLabels(f){
+ const selected=active(f);
+ const labels=['Beyond the door','Inside the studio','Three editing studies','After hours','At the desk','19 frames earlier','The final cut'];
+ const descriptions=['Scroll through the studio or take the guided tour.','Turn toward the gallery or move closer to the desk.','Explore the opening, the room reveal and the trim.','Compare the room under two lighting setups.','Try moving the cut on the laptop.','Open the timeline to play, split or trim the sequence.','Return to the studio or pick another chapter.'];
+ if($('#caption strong').textContent!==labels[selected]){$('#caption strong').textContent=labels[selected];$('#caption span').textContent=descriptions[selected]}
+
+ navs.forEach((b,i)=>i===selected?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ $('#chapter').textContent=pad(selected+1)+' / '+names[selected];scrub.value=f;
+ $('output').value='00:'+pad(Math.floor(f/24))+':'+pad(f%24);
+ if(!playing)play.textContent=f===516?'Replay':'Play tour';
+ hero.hidden=f>=29;
+ if(f<29){hero.style.opacity=clamp((29-f)/17,0,1);hero.style.transform='scale('+(1+f*.009)+')'}
+ $('#prompt').hidden=f>5;
+ const word=f>=360&&f<386?'Where should this shot <i>end?</i>':'';
+ aside.hidden=!word;
+ if(word){aside.innerHTML=word;const start=360;aside.style.transform='translateX('+(-90*Math.max(0,1-(f-start)/9)**2)+'px)';aside.style.opacity=clamp((f-start)/7,0,1)}
+ const closeup=f>=392&&f<=482;
+ $('#punch').hidden=!closeup;
+ const items=hot.filter(h=>Math.abs(h[0]-f)<=h[1]);
+ const key=items.map(h=>h[5]).join('/')+(f<6?'intro':f===516?'end':closeup?'edit':'');
+ if(key!==activeKey){
+    activeKey=key;spots.replaceChildren();links.replaceChildren();
+    for(const h of items){
+      const action=()=>h[6]<0?go(stops[-h[6]]):explore(h[6]);
+      const b=btn(spots,'',action);b.className='pin';b.setAttribute('aria-label',h[5]);
+      b.innerHTML='<em aria-hidden="true">'+(h[6]<0?'↗':'+')+'</em><span>'+h[5]+'</span>';
+      b.onfocus=()=>{if(playing||motion){stop();goal=now=at;sync(at)}};
+      const counterpart=btn(links,h[5],action);counterpart.onfocus=b.onfocus;
+    }
+    if(closeup)btn(links,'Edit timeline',()=>explore(4));else if(f<6)btn(links,'Enter the studio',()=>go(86));else if(f===516)btn(links,'Back to studio',()=>go(86));else if(!items.length)btn(links,'Next stop',()=>go(stops[Math.min(stops.length-1,active(at)+1)]));
+ }
+ const bounds=plate.getBoundingClientRect(),w=bounds.width,h=bounds.height;
+ items.forEach((r,j)=>{
+   let [x,y]=r[2]===null?[82,62]:project(poses[f],r[2],r[3],r[4]);
+   const b=spots.children[j],dx=Math.max(25,b.lastChild.offsetWidth/2+5);
+   let px=clamp(x*w/100,dx+Math.max(0,-bounds.left),w-dx-Math.max(0,-bounds.left));
+   const crop=Math.max(0,(h-stage.clientHeight)/2);
+   let py=clamp(y*h/100,crop+28,h-crop-60);
+
+   b.style.left=px+'px';b.style.top=py+'px';
+ })
+}
+function load(i){
+ if(buffer.has(i))return buffer.get(i);
+ const img=new Image();img.src=frames[i];
+ const val=img.decode().then(()=>img);buffer.set(i,val);
+ if(buffer.size>18)buffer.delete(buffer.keys().next().value);
+ return val
+}
+let fetching=false;
+async function request(x){
+ frameWanted=clamp(Math.round(x));
+ if(fetching||frameWanted===at)return;
+ fetching=true;
+ try{
+   while(frameWanted!==at){
+     let id=frameWanted,im=await load(id);
+     if(Math.abs(frameWanted-id)>8)continue;
+     ctx.drawImage(im,0,0);at=id;paintLabels(id)
+   }
+ }finally{fetching=false}
+}
+function user(){if(playing||motion){stop();goal=now}}
+on(window,'wheel',user,{passive:true});on(window,'touchstart',user,{passive:true});
+on(window,'scroll',()=>{
+ if(dialog.open||Math.abs(scrollY-lastScroll)<.5)return;lastScroll=-1;
+ stop();const f=516*scrollY/(document.documentElement.scrollHeight-innerHeight);
+ goal=reduce.matches?stops[active(f)]:f;
+ if(reduce.matches){now=goal;request(now)}
+},{passive:true});
+on(scrub,'input',()=>go(+scrub.value,true));
+on(window,'keydown',e=>{
+ if(dialog.open||e.target.closest('#punch')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1),true)}
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:516)}
+ if(e.key===' '&&e.target===document.body){e.preventDefault();play.click()}
+});
+play.onclick=()=>{
+ if(playing){stop();goal=now;return}
+ if(at===516)now=goal=0;
+ motion=null;playing=true;hold=0;play.textContent='Pause';play.setAttribute('aria-pressed','true')
+};
+function tick(t){
+ const delta=Math.min(60,t-elapsed);elapsed=t;
+ if(playing){
+    const prev=now;
+    if(hold>0)hold-=delta;
+    else{
+      now=clamp(now+delta*.024);
+      const reached=stops.find(n=>prev<n&&now>=n);
+      if(reached){now=reached;hold=1900}
+      goal=now;sync(now);if(now===516)stop()
+    }
+ }else if(motion){
+    const u=clamp((t-motion.t)/motion.d,0,1);
+    now=motion.a+(motion.b-motion.a)*(u*u*(3-2*u));sync(now);
+    if(u===1)motion=null
+ }else if(now!==goal){
+    now+=(goal-now)*(1-Math.exp(-delta/95));if(Math.abs(goal-now)<.03)now=goal
+ }
+ if(Math.round(now)!==at)request(now);
+ requestAnimationFrame(tick)
+}
+new ResizeObserver(size).observe(stage);on(reduce,'change',()=>{stop();go(stops[active(at)],true)});
+history.scrollRestoration='manual';size();sync(0);request(0);requestAnimationFrame(tick);
+</script></html>
